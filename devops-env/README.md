@@ -1,18 +1,31 @@
-# DevOps environment setup
+<div align="center">
 
-One script that turns a fresh Ubuntu (including Windows WSL) into a ready DevOps workstation: Docker, Kubernetes, Terraform-compatible tools and the CodeMie CLI.
+# 🧰 DevOps Environment Setup
 
-It is safe to run again: it only installs what is missing or old.
+**One script that turns a fresh Ubuntu or Windows WSL into a ready DevOps workstation.**
 
-## Quick start
+🐳 Docker · ☸️ Kubernetes · 🏗️ OpenTofu · 🦊 GitLab CLI · 🤖 CodeMie
 
-**1. On Windows, install Ubuntu.** Skip this if you already have Ubuntu. In PowerShell:
+[Quick start](#-quick-start) · [Commands](#-commands) · [What you get](#-what-gets-installed) · [Troubleshooting](#-if-something-goes-wrong)
+
+</div>
+
+---
+
+> [!TIP]
+> It is safe to run again and again: it only installs what is missing or old.
+
+## 🚀 Quick start
+
+### 1️⃣ Install Ubuntu (Windows only)
+
+Skip this if you already have Ubuntu. In PowerShell:
 
 ```powershell
 wsl --install -d Ubuntu-24.04
 ```
 
-**2. In Ubuntu, download this repository:**
+### 2️⃣ Download this repository (in Ubuntu)
 
 ```bash
 sudo apt-get update && sudo apt-get install -y git
@@ -20,20 +33,24 @@ git clone https://github.com/Systems-Engineering-Practices/infrastructure-tools.
 cd infrastructure-tools
 ```
 
-**3. Run the setup** as your normal user (not with `sudo`; it asks for your password when needed):
+### 3️⃣ Run the setup
+
+Run it as your normal user, not with `sudo`. It asks for your password when needed.
 
 ```bash
 bash devops-env/tools.sh install
 ```
 
-**4. Finish:** close the terminal, open a new one, then sign in:
+### 4️⃣ Sign in
+
+Close the terminal, open a new one, then:
 
 ```bash
 codemie setup                                 # CodeMie
 glab auth login --hostname gitlab.com         # GitLab; use your own server's name if you have one
 ```
 
-## Commands
+## 🎮 Commands
 
 | I want to | Command |
 |---|---|
@@ -46,13 +63,13 @@ Each line of the output starts with a status:
 
 | Status | Meaning |
 |---|---|
-| `ok` | Ready |
-| `missing` | Not installed, or older than needed; `install` fixes it |
-| `install` | Being installed now |
-| `manual` | You need to do this step; the line says how |
-| `info` | A tip |
+| ✅ `ok` | Ready |
+| ⚠️ `missing` | Not installed, or older than needed; `install` fixes it |
+| ⬇️ `install` | Being installed now |
+| ✋ `manual` | You need to do this step; the line says how |
+| ℹ️ `info` | A tip |
 
-## What gets installed
+## 📦 What gets installed
 
 | Tool | What it is for |
 |---|---|
@@ -70,7 +87,7 @@ The AWS, Azure and Google Cloud CLIs are not installed. The script checks for th
 
 Command-line tools go into `~/.local` in your home folder. Docker, system packages and k3s are installed system-wide, which is why `sudo` is needed.
 
-## If something goes wrong
+## 🩺 If something goes wrong
 
 | You see | What to do |
 |---|---|
@@ -81,15 +98,17 @@ Command-line tools go into `~/.local` in your home folder. Docker, system packag
 | `cluster not reachable` | Check `systemctl status k3s`; if you set `KUBECONFIG`, check that it points to the right file |
 | `checksum mismatch` | The download was damaged. Run again; if it repeats, do not use the file |
 
-## Good to know
+## 💡 Good to know
 
-- Members of the `docker` group effectively have administrator (root) rights on the machine.
+> [!IMPORTANT]
+> Members of the `docker` group effectively have administrator (root) rights on the machine.
+
 - Versions are fixed at the top of [`tools.sh`](tools.sh). To upgrade, change the number and run `install`.
 - A newer version you already have is kept. The exception is Claude Code: if outdated, it updates itself to its latest release.
 - k3s is installed with its official installer, and its access file is copied to `~/.kube/config` if you do not have one.
 - Windows programs that WSL adds to `PATH` are ignored, so only Linux tools count.
 
-## For maintainers
+## 🔧 For maintainers
 
 ```bash
 bash devops-env/tests/run.sh                  # quick checks
