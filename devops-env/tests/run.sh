@@ -68,7 +68,7 @@ fi
 run "unknown action is refused" exits 2 bash tools.sh remove
 run "unknown cloud is refused" exits 2 bash tools.sh check ibm
 BIN_DIR=$work/empty bash tools.sh check claude codex >"$work/check.log" 2>&1
-run "check reports every tool" reported "$work/check.log" tofu terragrunt kubectl kustomize helm codemie claude codex
+run "check reports every tool" reported "$work/check.log" tofu terragrunt kubectl kustomize helm glab codemie claude codex
 run "check installs nothing" test ! -e "$work/empty"
 
 if [[ ${INSTALL_TEST:-} != 1 || $docker_ready != true ]]; then
@@ -88,7 +88,7 @@ EOF
   docker run --rm -v "$PWD:/devops-env:ro" -v "$work/fresh.sh:/fresh.sh:ro" ubuntu:24.04 bash /fresh.sh >"$work/fresh.log" 2>&1
   sed -n '/^--- second run/,$p' "$work/fresh.log" >"$work/second.log"
   run "fresh Ubuntu: every tool works after setup" reported "$work/second.log" \
-    docker node tofu terragrunt kubectl kustomize helm codemie claude codex
+    docker node tofu terragrunt kubectl kustomize helm glab codemie claude codex
   run "fresh Ubuntu: only systemd parts are left to do" exits 0 bash -c \
     '! grep -E "^(manual|missing)" "$1" | grep -vE "docker daemon|k3s needs systemd"' _ "$work/second.log"
   run "fresh Ubuntu: second run installs nothing" exits 1 grep -q '^install ' "$work/second.log"

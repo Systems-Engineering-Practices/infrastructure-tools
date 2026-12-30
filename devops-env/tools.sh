@@ -8,6 +8,7 @@ TERRAGRUNT_VERSION=1.2.4
 KUBECTL_VERSION=1.37.4
 KUSTOMIZE_VERSION=5.8.3
 HELM_VERSION=4.3.3
+GLAB_VERSION=1.141.0
 NODE_VERSION=26.15.1
 NODE_MINIMUM=20.0.0
 CODEMIE_VERSION=0.17.10
@@ -123,6 +124,7 @@ installed_version() {
       kubectl) kubectl version --client ;;
       kustomize) kustomize version ;;
       helm) helm version --short ;;
+      glab) glab --version ;;
       node) node --version ;;
       codemie) grep -m 1 '"version"' "$(package_json codemie)" ;;
       claude) claude --version ;;
@@ -188,6 +190,15 @@ download() (
       verify "$file" "$(cut -d' ' -f1 sums)"
       tar -xzf "$file"
       binary=linux-$arch/helm
+      ;;
+    glab)
+      base=https://gitlab.com/gitlab-org/cli/-/releases/v$v/downloads
+      file=glab_${v}_linux_${arch}.tar.gz
+      fetch "$base/$file" "$file"
+      fetch "$base/checksums.txt" sums
+      verify "$file" "$(awk -v f="$file" '$2 == f {print $1}' sums)"
+      tar -xzf "$file" bin/glab
+      binary=bin/glab
       ;;
   esac
   mkdir -p "$BIN_DIR"
@@ -362,6 +373,7 @@ manage terragrunt "$TERRAGRUNT_VERSION"
 manage kubectl "$KUBECTL_VERSION"
 manage kustomize "$KUSTOMIZE_VERSION"
 manage helm "$HELM_VERSION"
+manage glab "$GLAB_VERSION"
 manage codemie "$CODEMIE_VERSION" @codemieai/code
 for tool in "${optional[@]}"; do
   case $tool in
@@ -378,6 +390,6 @@ esac
 
 if [[ $action == install ]]; then
   [[ $path_had_bin_dir == true ]] || info "open a new terminal, or run: export PATH=\"$BIN_DIR:\$PATH\""
-  info "sign in once with: codemie setup"
+  info "sign in once with: codemie setup, and for GitLab: glab auth login"
 fi
 exit "$problems"

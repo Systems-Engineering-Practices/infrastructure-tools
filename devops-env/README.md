@@ -26,10 +26,11 @@ cd infrastructure-tools
 bash devops-env/tools.sh install
 ```
 
-**4. Finish:** close the terminal, open a new one, then sign in to CodeMie:
+**4. Finish:** close the terminal, open a new one, then sign in:
 
 ```bash
-codemie setup
+codemie setup                                 # CodeMie
+glab auth login --hostname gitlab.com         # GitLab; use your own server's name if you have one
 ```
 
 ## Commands
@@ -60,6 +61,7 @@ Each line of the output starts with a status:
 | k3s | A small local Kubernetes cluster, only if you have none |
 | `kubectl`, Kustomize, Helm | Deploying to Kubernetes |
 | OpenTofu, Terragrunt | Infrastructure as code |
+| GitLab CLI (`glab`) | Working with GitLab from the terminal |
 | Node.js | Needed by CodeMie, Claude Code and Codex |
 | CodeMie CLI | AI coding assistant |
 | Claude Code, Codex | Optional AI coding agents |
