@@ -1,30 +1,16 @@
-<div align="center">
+# Infrastructure Tools
 
-# 🛠️ Infrastructure Tools
+Scripts and tools for infrastructure and CI/CD work, following DevOps practices. Each one lives in its own folder.
 
-**Ready-to-use tools for infrastructure and CI/CD work, following DevOps practices.**
+| Folder | What it does |
+|---|---|
+| [`devops-env/`](devops-env/README.md) | Installs the DevOps tools on Ubuntu or WSL |
 
-![Platform](https://img.shields.io/badge/platform-Ubuntu%20%7C%20WSL-E95420?logo=ubuntu&logoColor=white)
-![Shell](https://img.shields.io/badge/shell-Bash-4EAA25?logo=gnubash&logoColor=white)
+Environment setup is the first one here. More will follow.
 
-[Tools](#-tools) · [Start here](#-start-here) · [Add a tool](#-add-a-tool)
+## Getting started
 
-</div>
-
----
-
-## 📦 Tools
-
-| Tool | Folder | What it does |
-|---|---|---|
-| 🧰 **[Environment setup](devops-env/README.md)** | `devops-env/` | Turns a fresh Ubuntu or WSL machine into a DevOps workstation with one command |
-
-> [!NOTE]
-> Environment setup is the first tool here. More will follow.
-
-## 🚀 Start here
-
-New machine? Three commands and you are ready:
+On a new machine, run this in Ubuntu:
 
 ```bash
 git clone https://github.com/Systems-Engineering-Practices/infrastructure-tools.git
@@ -32,13 +18,10 @@ cd infrastructure-tools
 bash devops-env/tools.sh install
 ```
 
-No Ubuntu yet, or something went wrong? See the [full guide](devops-env/README.md).
+If you don't have Ubuntu yet, or something goes wrong, the [setup guide](devops-env/README.md) covers both.
 
-## 🤝 Add a tool
+## Adding a tool
 
-1. 📁 Give it its own folder, so it works without the others.
-2. 📝 Include a `README.md` that says what it does and how to run it.
-3. ✅ Include tests, run with `bash <folder>/tests/run.sh`.
-4. 🔒 Keep it simple, pin versions and never commit secrets.
-5. 🗂️ Add it to the [tools table](#-tools).
-6. 🔀 Open a pull request: `main` does not accept direct pushes.
+Put it in its own folder so it works without the others. Give it a `README.md` that says what it does and how to run it, and tests you can run with `bash <folder>/tests/run.sh`. Keep it simple, pin versions and never commit secrets.
+
+Then add it to the table above and open a pull request, because `main` doesn't accept direct pushes.
